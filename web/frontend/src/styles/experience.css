@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Expériences 3D : scène des lunettes, repères, inspecteur, perception
+   ========================================================================== */
+.va-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.va-stage-canvas { position: absolute !important; inset: 0; cursor: grab; }
+.va-stage-canvas:active { cursor: grabbing; }
+.va-stage-loading { position: absolute; inset: 0; display: grid; place-items: center; }
+
+/* ---------- Repères interactifs ---------- */
+/* Couche DOM positionnée par projection des points 3D (voir Anchors.jsx). */
+.va-hotspot-layer { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.va-hotspot-layer > * { position: absolute; top: 0; left: 0; pointer-events: auto; will-change: transform; visibility: hidden; }
+.va-hotspot {
+  --c: var(--cyan);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.va-glasses-fallback .va-hotspot { position: absolute; transform: translate(-14px, -14px); }
+.va-hotspot-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 18%, rgba(255, 255, 255, 0.94));
+  border: 1px solid color-mix(in srgb, var(--c) 70%, transparent);
+  color: var(--c);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c) 60%, transparent);
+  transition: transform var(--t-base) var(--ease-out), background var(--t-base);
+}
+.va-hotspot-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid var(--c);
+  opacity: 0;
+  animation: va-hotspot-ping 2.4s var(--ease-out) infinite;
+}
+@keyframes va-hotspot-ping {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.va-hotspot-label {
+  position: absolute;
+  left: 36px;
+  top: 50%;
+  margin-top: -13px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.95);
+  color: #102a43;
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  box-shadow: 0 8px 20px -10px rgba(16, 42, 67, 0.4);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  translate: -6px 0;
+  transition: opacity var(--t-base), translate var(--t-base) var(--ease-out);
+  pointer-events: none;
+}
+.va-hotspot:hover .va-hotspot-dot,
+.va-hotspot:focus-visible .va-hotspot-dot,
+.va-hotspot.active .va-hotspot-dot { transform: scale(1.18); background: var(--c); color: var(--text-inverse); }
+.va-hotspot:hover .va-hotspot-label,
+.va-hotspot:focus-visible .va-hotspot-label,
+.va-hotspot.active .va-hotspot-label { opacity: 1; translate: 0 0; }
+
+/* ---------- Illustration de repli ---------- */
+.va-glasses-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 8% 6%; }
+.va-glasses-fallback svg { width: 100%; height: auto; max-height: 100%; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6)); }
+.va-fb-halo { fill: var(--blue); opacity: 0.25; filter: blur(6px); }
+.va-fb-led { fill: var(--neutral); }
+.tone-success .va-fb-led, .tone-success .va-fb-halo { fill: var(--success); }
+.tone-warning .va-fb-led, .tone-warning .va-fb-halo { fill: var(--warning); }
+.tone-danger .va-fb-led, .tone-danger .va-fb-halo { fill: var(--danger); }
+.va-fb-scan { fill: var(--cyan); opacity: 0.6; animation: va-fb-scan 3.2s var(--ease-in-out) infinite; }
+@keyframes va-fb-scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(100px); } }
+
+/* ---------- Inspecteur de composants ---------- */
+.va-inspector { display: grid; gap: var(--s-4); }
+.va-inspector-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.va-inspector-chip {
+  --c: var(--royal);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all var(--t-base) var(--ease-out);
+}
+.va-inspector-chip svg { color: var(--c); }
+.va-inspector-chip:hover { border-color: color-mix(in srgb, var(--c) 50%, transparent); color: var(--text); }
+.va-inspector-chip.active {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  color: var(--text);
+  box-shadow: 0 0 24px -6px var(--c);
+}
+.va-chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--neutral); }
+.va-chip-dot.success { background: var(--success); }
+.va-chip-dot.warning { background: var(--warning); }
+.va-chip-dot.danger { background: var(--danger); }
+.va-inspector-detail { min-height: 190px; }
+.va-inspector-detail > div {
+  --c: var(--cyan);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%);
+}
+.va-inspector-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  color: var(--c);
+}
+.va-inspector-detail h3 { font-size: 1.2rem; }
+.va-inspector-summary { margin: 4px 0 10px; color: var(--c) !important; font-weight: 700; }
+.va-inspector-detail p { color: var(--text-2); font-size: 0.93rem; }
+.va-inspector-hint { padding: var(--s-5); border-radius: var(--r-lg); border: 1px dashed var(--line-strong); color: var(--text-3); font-size: 0.92rem; }
+.va-inspector-status {
+  display: grid;
+  gap: 2px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: rgba(148, 166, 214, 0.08);
+  border: 1px solid rgba(148, 166, 214, 0.2);
+  font-size: 0.85rem !important;
+}
+.va-inspector-status strong { color: var(--text); }
+.va-inspector-status.success { background: rgba(62, 224, 161, 0.08); border-color: rgba(62, 224, 161, 0.3); }
+.va-inspector-status.warning { background: rgba(255, 191, 90, 0.08); border-color: rgba(255, 191, 90, 0.3); }
+.va-inspector-status.danger { background: rgba(255, 138, 122, 0.08); border-color: rgba(255, 138, 122, 0.3); }
+
+/* ---------- Démonstration de perception ---------- */
+.va-perception { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); gap: var(--s-5); }
+.va-perception-stage {
+  position: relative;
+  min-height: 480px;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at 50% 100%, rgba(47, 227, 240, 0.12), transparent 60%), rgba(4, 9, 24, 0.6);
+  overflow: hidden;
+}
+.va-demo-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(157, 132, 255, 0.15);
+  border: 1px solid rgba(157, 132, 255, 0.4);
+  color: #d4c9ff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+.va-perception-toggle { position: absolute; right: 14px; bottom: 14px; }
+.va-scene-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: rgba(5, 10, 26, 0.75);
+  color: var(--text-2);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  transition: all var(--t-base) var(--ease-out);
+}
+.va-scene-tag span { color: var(--text-3); font-size: 0.7rem; }
+.va-scene-tag.detected,
+.va-scene-tag.selected { color: var(--text); scale: 1.06; }
+.va-scene-tag.risk-danger.detected, .va-scene-tag.risk-danger.selected { border-color: var(--danger); box-shadow: 0 0 18px -4px var(--danger); }
+.va-scene-tag.risk-obstacle.detected, .va-scene-tag.risk-obstacle.selected { border-color: var(--warning); box-shadow: 0 0 18px -4px var(--warning); }
+.va-scene-tag.risk-info.detected, .va-scene-tag.risk-info.selected { border-color: var(--cyan); box-shadow: 0 0 18px -4px var(--cyan); }
+.va-radar { position: absolute; inset: 0; }
+.va-radar svg { position: absolute; inset: 8% 4% 4%; width: 92%; height: 88%; }
+.va-radar .va-scene-tag { position: absolute; transform: translate(-50%, -50%); }
+.va-radar-ring { fill: none; stroke: rgba(61, 123, 255, 0.25); stroke-width: 0.3; }
+.va-radar-fov { fill: rgba(47, 227, 240, 0.05); stroke: rgba(47, 227, 240, 0.2); stroke-width: 0.3; }
+.va-radar-sweep { transform-origin: 0 6px; animation: va-radar 6s var(--ease-in-out) infinite alternate; }
+.va-radar-sweep path { fill: rgba(47, 227, 240, 0.25); }
+@keyframes va-radar { from { transform: rotate(-55deg); } to { transform: rotate(55deg); } }
+
+.va-perception-side { display: grid; gap: var(--s-4); align-content: start; }
+.va-voice, .va-perception-detail {
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+}
+.va-voice-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.va-voice-head small { display: block; color: var(--text-3); font-size: 0.78rem; }
+.va-voice-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(47, 227, 240, 0.3), rgba(61, 123, 255, 0.2));
+  color: var(--cyan);
+}
+.va-voice-lines { display: grid; gap: 8px; min-height: 168px; margin: 0; padding: 0; list-style: none; }
+.va-voice-lines li {
+  padding: 10px 12px;
+  border-left: 2px solid var(--cyan);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: rgba(47, 227, 240, 0.05);
+  color: var(--text);
+  font-size: 0.88rem;
+  animation: va-rise 420ms var(--ease-out);
+}
+.va-voice-lines li:not(:first-child) { opacity: 0.6; }
+.va-voice-lines li.risk-danger { border-color: var(--danger); background: rgba(255, 138, 122, 0.06); }
+.va-voice-lines li.risk-obstacle { border-color: var(--warning); background: rgba(255, 191, 90, 0.05); }
+.va-voice-lines .va-voice-placeholder { border-left-color: var(--line-strong); background: none; color: var(--text-3); opacity: 1 !important; }
+.va-perception-detail { display: grid; gap: 10px; min-height: 180px; align-content: start; }
+.va-perception-detail > svg { color: var(--warning); }
+.va-perception-detail p { color: var(--text-2); font-size: 0.9rem; }
+.va-perception-detail h3 { font-size: 1.15rem; }
+.va-perception-detail dl { display: flex; gap: var(--s-6); margin: 0; }
+.va-perception-detail dt { color: var(--text-3); font-size: 0.75rem; }
+.va-perception-detail dd { margin: 0; color: var(--text); font-weight: 700; }
+.va-perception-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; list-style: none; font-size: 0.78rem; color: var(--text-3); }
+.va-perception-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.va-perception-legend li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; }
+.va-perception-legend .risk-danger::before { background: var(--danger); }
+.va-perception-legend .risk-obstacle::before { background: var(--warning); }
+.va-perception-legend .risk-info::before { background: var(--cyan); }
+
+@media (max-width: 960px) {
+  .va-perception { grid-template-columns: 1fr; }
+  .va-perception-stage { min-height: 380px; }
+}

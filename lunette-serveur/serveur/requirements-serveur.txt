@@ -1,0 +1,7 @@
+# Serveur cloud (dans Docker) - pas besoin d'ultralytics ni de PyTorch
+fastapi
+uvicorn[standard]
+python-multipart
+onnxruntime
+opencv-python-headless
+numpy

@@ -1,0 +1,536 @@
+/* ==========================================================================
+   Base + composants partagés du design system
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-1);
+  color: var(--text);
+  transition: background-color var(--t-slow), color var(--t-slow);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fond d'ambiance commun : dégradé lavande / bleu ciel + halos colorés animés (GPU). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: var(--page-gradient);
+  transition: opacity var(--t-slow);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(36% 32% at 82% 12%, rgba(34, 211, 238, 0.14), transparent 70%),
+    radial-gradient(34% 30% at 12% 40%, rgba(16, 185, 129, 0.16), transparent 70%),
+    radial-gradient(40% 36% at 60% 95%, rgba(13, 148, 136, 0.14), transparent 70%);
+  animation: va-aurora 26s var(--ease-in-out) infinite alternate;
+}
+@keyframes va-aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-3%, 2%, 0) scale(1.05); }
+  100% { transform: translate3d(2%, -2%, 0) scale(1.02); }
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+p { margin: 0; }
+a { color: var(--blue-bright); text-decoration: none; }
+a:hover { color: var(--cyan); }
+img, svg { display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+::selection { background: rgba(16, 185, 129, 0.35); color: var(--text); }
+
+:focus-visible {
+  outline: 2px solid var(--royal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(13, 148, 136, 0.35) transparent;
+}
+
+.va-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+  background: var(--royal);
+  color: #fff;
+  font-weight: 700;
+  transform: translateY(-160%);
+  transition: transform var(--t-base) var(--ease-out);
+}
+.skip-link:focus { transform: none; }
+
+.center {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  color: var(--text-2);
+}
+
+/* ---------- Typo utilitaire ---------- */
+.va-overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-accent);
+}
+.va-overline::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.va-gradient-text {
+  background: var(--grad-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.va-mono { font-family: var(--font-mono); font-feature-settings: "zero" 1; }
+.va-muted { color: var(--text-2); }
+.va-section-description { color: var(--text-2); font-size: var(--fs-sm); }
+
+/* ---------- Boutons ---------- */
+.va-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--grad-brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 12px 28px -12px rgba(4, 120, 87, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-base) var(--ease-out), filter var(--t-base);
+}
+.va-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 700ms var(--ease-out);
+}
+.va-button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 18px 38px -12px rgba(4, 120, 87, 0.85), 0 0 0 4px rgba(34, 211, 238, 0.22), 0 0 30px -6px rgba(34, 211, 238, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3); color: #fff; }
+.va-button:hover:not(:disabled)::after { transform: translateX(120%); }
+.va-button:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+.va-button:disabled { filter: grayscale(0.6) brightness(0.7); }
+
+.va-button.secondary {
+  background: var(--glass);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-1);
+  backdrop-filter: blur(10px);
+}
+.va-button.secondary:hover:not(:disabled) { background: var(--glass-hover); border-color: var(--line-glow); color: var(--text); box-shadow: var(--glow-blue); }
+.va-button.ghost { background: transparent; color: var(--text-2); box-shadow: none; }
+.va-button.ghost:hover:not(:disabled) { color: var(--text); background: var(--glass); box-shadow: none; }
+.va-button.danger { background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); box-shadow: none; }
+.va-button.danger:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); box-shadow: none; }
+.va-button.small { min-height: 36px; padding: 0 14px; font-size: 0.85rem; }
+.va-button.large { min-height: 56px; padding: 0 28px; font-size: 1.02rem; }
+
+.va-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--blue-bright);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  transition: color var(--t-fast), gap var(--t-base) var(--ease-out);
+}
+.va-text-button:hover:not(:disabled) { color: var(--ink-accent); gap: 10px; }
+.va-text-button:disabled { color: var(--text-3); opacity: 0.7; }
+
+.va-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--glass);
+  color: var(--text-2);
+  transition: all var(--t-base) var(--ease-out);
+}
+.va-icon-button:hover { color: var(--royal); border-color: var(--line-glow); background: var(--glass-hover); box-shadow: var(--glow-blue); }
+
+/* ---------- Panneaux vitrés ---------- */
+.va-panel {
+  position: relative;
+  padding: var(--s-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--grad-panel), var(--glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--shadow-1);
+  min-width: 0;
+}
+.va-panel::before {
+  /* liseré lumineux en haut */
+  content: "";
+  position: absolute;
+  inset: 0 16% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.5), transparent);
+  pointer-events: none;
+}
+.va-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+}
+.va-panel-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+.va-panel-head h2 svg { color: var(--cyan); flex: none; }
+.va-panel-head p { margin-top: 4px; color: var(--text-3); font-size: var(--fs-sm); }
+
+/* ---------- Pastilles d'état ---------- */
+.va-pill {
+  --tone: var(--neutral);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: color-mix(in srgb, var(--tone) 72%, var(--text));
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.va-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 10px var(--tone);
+}
+.va-pill.success { --tone: var(--success); }
+.va-pill.success i { animation: va-pulse-dot 2.2s ease-in-out infinite; }
+.va-pill.warning { --tone: var(--warning); }
+.va-pill.danger { --tone: var(--danger); }
+.va-pill.info { --tone: var(--blue); }
+.va-pill.violet { --tone: var(--violet); }
+
+@keyframes va-pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 70%, transparent); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+/* ---------- Formulaires ---------- */
+.va-form { display: grid; gap: var(--s-4); }
+.va-form label,
+.va-field {
+  display: grid;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.va-form label > span,
+.va-field-hint { color: var(--text-3); font-size: 0.8rem; font-weight: 500; }
+.va-form input,
+.va-form select,
+.va-input,
+select.va-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-input);
+  color: var(--text);
+  font-size: 0.98rem;
+  font-weight: 500;
+  transition: border-color var(--t-base), box-shadow var(--t-base), background var(--t-base);
+}
+.va-form input::placeholder, .va-input::placeholder { color: var(--text-3); opacity: 0.8; }
+.va-form input:hover, .va-input:hover, select.va-select:hover { border-color: var(--line-glow); }
+.va-form input:focus, .va-input:focus, select.va-select:focus, .va-form select:focus {
+  outline: none;
+  border-color: var(--royal);
+  background: var(--surface-input);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18), 0 0 30px -10px rgba(34, 211, 238, 0.6);
+}
+.va-form input:disabled { opacity: 0.6; }
+select.va-select, .va-form select { appearance: none; padding-right: 40px; cursor: pointer; }
+.va-select-wrap { position: relative; display: inline-flex; align-items: center; }
+.va-select-wrap > svg { position: absolute; right: 14px; pointer-events: none; color: var(--text-3); }
+.va-select-wrap select { min-height: 42px; }
+option { background: var(--bg-2); color: var(--text); }
+.va-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.va-form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-3); margin-top: var(--s-2); }
+
+.va-feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  animation: va-rise var(--t-slow) var(--ease-out);
+}
+.va-feedback.error { background: color-mix(in srgb, var(--danger) 10%, transparent); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); color: var(--danger); }
+.va-feedback.success { background: color-mix(in srgb, var(--success) 12%, transparent); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); color: var(--success); }
+
+.va-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--teal) 8%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--teal) 35%, transparent);
+  color: var(--text-2);
+  font-size: 0.83rem;
+}
+.va-note svg { flex: none; margin-top: 2px; color: var(--cyan); }
+
+/* ---------- États vides, chargement ---------- */
+.va-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: var(--s-10) var(--s-6);
+  text-align: center;
+}
+.va-empty h3 { font-size: 1.02rem; }
+.va-empty p { max-width: 42ch; color: var(--text-3); font-size: var(--fs-sm); }
+.va-empty-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: linear-gradient(140deg, var(--sky), var(--lavender));
+  border: 1px solid var(--line-glow);
+  color: var(--royal);
+  box-shadow: var(--glow-cyan);
+}
+
+.va-skeleton {
+  border-radius: var(--r-md);
+  background: linear-gradient(100deg, rgba(13, 148, 136, 0.06) 30%, rgba(13, 148, 136, 0.16) 50%, rgba(13, 148, 136, 0.06) 70%);
+  background-size: 300% 100%;
+  animation: va-shimmer 1.6s linear infinite;
+}
+@keyframes va-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+.va-spin { animation: va-spin 0.9s linear infinite; }
+@keyframes va-spin { to { transform: rotate(360deg); } }
+@keyframes va-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Indicateur de chargement personnalisé : « scan » circulaire */
+.va-loader {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+}
+.va-loader::before,
+.va-loader::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--cyan);
+  animation: va-spin 1.1s linear infinite;
+}
+.va-loader::after { inset: 10px; border-top-color: var(--indigo); animation-duration: 1.6s; animation-direction: reverse; }
+
+/* ---------- Modale ---------- */
+dialog.va-modal {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 32px);
+  padding: var(--s-6);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xl);
+  background: var(--glass-strong);
+  color: var(--text);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--line);
+  overflow: auto;
+}
+dialog.va-modal[open] { animation: va-modal-in 420ms var(--ease-out); }
+dialog.va-modal::backdrop { background: rgba(7, 20, 31, 0.5); backdrop-filter: blur(6px); }
+@keyframes va-modal-in { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+.va-modal-head { display: flex; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-5); }
+.va-modal-head h2 { font-size: 1.3rem; margin-top: 6px; }
+
+/* ---------- Tableaux ---------- */
+.va-table-scroll { overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--line); }
+.va-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.va-table th {
+  position: sticky;
+  top: 0;
+  padding: 12px 16px;
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+.va-table td { padding: 13px 16px; border-top: 1px solid var(--line); color: var(--text-2); white-space: nowrap; }
+.va-table tbody tr { transition: background var(--t-fast); }
+.va-table tbody tr:hover { background: color-mix(in srgb, var(--royal) 6%, transparent); }
+.va-table td strong { color: var(--text); font-weight: 600; }
+
+/* ---------- Liste de définitions ---------- */
+.va-definition-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--s-3); margin: 0; }
+.va-definition-list div { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); }
+.va-definition-list dt { color: var(--text-3); font-size: 0.78rem; font-weight: 600; }
+.va-definition-list dd { margin: 4px 0 0; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- FAQ dépliante ---------- */
+.va-faq {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--t-base), background var(--t-base);
+}
+.va-faq + .va-faq { margin-top: 10px; }
+.va-faq[open] { border-color: var(--line-glow); }
+.va-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: 16px 18px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  color: var(--text);
+}
+.va-faq summary::-webkit-details-marker { display: none; }
+.va-faq summary svg { flex: none; color: var(--royal); transition: transform var(--t-base) var(--ease-out); }
+.va-faq[open] summary svg { transform: rotate(180deg); }
+.va-faq p { padding: 0 18px 18px; color: var(--text-2); font-size: 0.94rem; }
+
+/* ---------- Jauge circulaire ---------- */
+.va-ring { position: relative; display: grid; place-items: center; }
+.va-ring svg { transform: rotate(-90deg); }
+.va-ring .track { stroke: var(--line); }
+.va-ring .value { transition: stroke-dashoffset 1.2s var(--ease-out); filter: drop-shadow(0 0 4px currentColor); animation: va-ring-in 1.4s var(--ease-out); }
+@keyframes va-ring-in { from { stroke-dashoffset: 400; } }
+.va-ring-label { position: absolute; text-align: center; line-height: 1.1; }
+.va-ring-label strong { display: block; font-family: var(--font-display); font-size: 1.35rem; }
+.va-ring-label small { color: var(--text-3); font-size: 0.7rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Bordure dégradée animée (cartes mises en avant) */
+.va-glow-border { position: relative; isolation: isolate; }
+.va-glow-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--va-angle, 0deg), #059669, #22d3ee, #0d9488, #6ee7b7, #059669);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: va-angle 8s linear infinite;
+  opacity: 0.7;
+  pointer-events: none;
+}
+@property --va-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes va-angle { to { --va-angle: 360deg; } }
+
+/* Bascule de thème : fondu des couleurs (et révélation circulaire si le navigateur la gère). */
+html.va-theme-fading *, html.va-theme-fading *::before, html.va-theme-fading *::after {
+  transition: background-color 500ms var(--ease-out), border-color 500ms var(--ease-out), color 500ms var(--ease-out), fill 500ms, stroke 500ms !important;
+}
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

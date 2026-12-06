@@ -1,0 +1,88 @@
+/* Logo VisionAssist */
+.va-logo { display: inline-flex; align-items: center; gap: 12px; color: var(--text); }
+.va-logo-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 13px;
+  background: linear-gradient(140deg, #047857 0%, #0d9488 60%, #22d3ee 130%);
+  color: #fff;
+  box-shadow: 0 8px 22px -8px rgba(4, 120, 87, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+}
+.va-logo-scan {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
+  transform: translateY(-100%);
+  animation: va-logo-scan 4.5s var(--ease-in-out) infinite;
+}
+@keyframes va-logo-scan { 0%, 60% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+.va-logo-text {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.va-logo-name { white-space: nowrap; }
+.va-logo-name > span { background: var(--grad-ink); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.va-on-dark .va-logo-name > span { background: linear-gradient(100deg, #6ee7b7, #22d3ee); -webkit-background-clip: text; background-clip: text; }
+.va-logo-text small {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ---------- Bascule de thème (soleil ↔ lune) ---------- */
+.va-theme-toggle { padding: 0; border: 0; background: none; border-radius: var(--r-pill); flex: none; }
+.va-theme-track {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, #a7f3d0, #67e8f9);
+  box-shadow: inset 0 2px 6px rgba(6, 78, 59, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  transition: background 600ms var(--ease-out);
+}
+.is-dark .va-theme-track { background: linear-gradient(135deg, #102a43, #065f46); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(110, 231, 183, 0.25); }
+.va-theme-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(6, 78, 59, 0.35);
+  transition: transform 600ms var(--ease-out), background 600ms var(--ease-out);
+}
+.is-dark .va-theme-thumb { transform: translateX(30px); background: #0b1d2c; box-shadow: 0 0 14px rgba(110, 231, 183, 0.55); }
+.va-sun-core { fill: #f59e0b; transition: r 600ms var(--ease-out), fill 600ms; }
+.is-dark .va-sun-core { fill: #d1fae5; r: 8; }
+.va-moon-cut { transition: cx 600ms var(--ease-out), cy 600ms var(--ease-out); }
+.is-dark .va-moon-cut { cx: 17; cy: 7; }
+.va-sun-rays { stroke: #f59e0b; stroke-width: 2; stroke-linecap: round; transform-origin: 12px 12px; transition: transform 600ms var(--ease-out), opacity 400ms; }
+.is-dark .va-sun-rays { transform: rotate(90deg) scale(0.4); opacity: 0; }
+.va-theme-toggle:hover .va-sun-rays { transform: rotate(45deg); }
+.is-dark.va-theme-toggle:hover .va-sun-rays { transform: rotate(90deg) scale(0.4); }
+.va-theme-stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #d1fae5; opacity: 0; transition: opacity 600ms; }
+.va-theme-stars i:nth-child(1) { left: 12px; top: 9px; }
+.va-theme-stars i:nth-child(2) { left: 20px; top: 20px; width: 3px; height: 3px; }
+.va-theme-stars i:nth-child(3) { left: 9px; top: 23px; }
+.is-dark .va-theme-stars i { opacity: 1; animation: va-twinkle 2.4s ease-in-out infinite; }
+.is-dark .va-theme-stars i:nth-child(2) { animation-delay: -0.8s; }
+@keyframes va-twinkle { 50% { opacity: 0.3; } }
+.va-theme-toggle:focus-visible { outline-offset: 4px; }

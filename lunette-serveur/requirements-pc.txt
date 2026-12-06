@@ -1,0 +1,14 @@
+# PC de développement (Windows / Linux / Mac) - Python 3.12 à 3.14
+ultralytics>=8.3
+onnx
+onnxruntime
+onnxslim
+opencv-python
+numpy
+requests
+piper-tts
+pyttsx3
+pytest
+fastapi
+uvicorn[standard]
+python-multipart

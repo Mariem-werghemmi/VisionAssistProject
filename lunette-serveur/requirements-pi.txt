@@ -1,0 +1,8 @@
+# Raspberry Pi 3 (Raspberry Pi OS 64 bits) - PAS de PyTorch, PAS d'ultralytics
+onnxruntime
+opencv-python-headless
+numpy
+requests
+piper-tts
+pyserial
+pynmea2

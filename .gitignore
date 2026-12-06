@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pt
+
+# Node / front
+node_modules/
+dist/
+
+# DonnÃ©es gÃ©nÃ©rÃ©es
+web/backend/uploads/
+*.db
+lunette-serveur/runs/
+lunette-serveur/cache_audio/
+lunette-serveur/logs/
+lunette-serveur/resultats/
+lunette-serveur/resultat_etape1.jpg
+
+# Archive générée pour la Pi
+lunette-serveur/visionassist-pi.zip

@@ -1,0 +1,16 @@
+fastapi
+opentelemetry-api<1.46  # FastAPI 0.165 incompatible avec 1.46 (get_logger keyword-only)
+uvicorn[standard]
+sqlalchemy
+alembic
+geoalchemy2
+psycopg2-binary
+psycopg[binary]
+pydantic-settings
+python-jose[cryptography]
+bcrypt
+python-multipart
+paho-mqtt
+pytest
+httpx
+email-validator

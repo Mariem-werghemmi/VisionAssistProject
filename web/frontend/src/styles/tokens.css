@@ -1,0 +1,225 @@
+/* ==========================================================================
+   VisionAssist — Design System « Émeraude » (v3)
+   Une seule famille de couleurs : émeraude, sarcelle, cyan électrique, bleu nuit.
+   Deux thèmes complets : clair (sauge / menthe) et sombre (bleu nuit / émeraude).
+   Le thème est porté par l'attribut data-theme sur <html>.
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+  /* Palette d'identité (fixe) */
+  --emerald: #059669;
+  --emerald-deep: #047857;
+  --teal-base: #0d9488;
+  --cyan-glow: #22d3ee;
+  --navy: #102a43;
+  --mint: #d1fae5;
+  --sage: #e8f0ed;
+  --amber: #fbbf24;
+
+  /* Alias historiques utilisés par les composants */
+  --royal: #047857;
+  --electric: #059669;
+  --indigo: #0d9488;
+  --lavender: #e3f3ec;
+  --sky: #d9f3ef;
+  --lightblue: #e6f2ee;
+
+  /* Fond continu */
+  --bg-0: #dfe9e4;
+  --bg-1: #e8f0ed;
+  --bg-2: #f4f8f6;
+  --bg-3: #f8fbf9;
+  --page-gradient:
+    radial-gradient(1200px 700px at 85% -10%, rgba(34, 211, 238, 0.16), transparent 60%),
+    radial-gradient(900px 700px at -10% 30%, rgba(5, 150, 105, 0.14), transparent 60%),
+    radial-gradient(1000px 800px at 60% 120%, rgba(13, 148, 136, 0.14), transparent 60%),
+    linear-gradient(170deg, #eaf3ef 0%, #e3efe9 50%, #dcebe5 100%);
+
+  /* Surfaces */
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-2: rgba(244, 248, 246, 0.92);
+  --surface-input: rgba(255, 255, 255, 0.92);
+  --overlay: rgba(248, 252, 250, 0.88);
+  --glass: rgba(255, 255, 255, 0.6);
+  --glass-strong: rgba(250, 253, 251, 0.94);
+  --glass-hover: rgba(255, 255, 255, 0.82);
+  --line: rgba(16, 42, 67, 0.09);
+  --line-strong: rgba(16, 42, 67, 0.16);
+  --line-glow: rgba(5, 150, 105, 0.45);
+
+  /* Texte */
+  --text: #102a43;
+  --text-2: #334e68;
+  --text-3: #52677d;
+  --text-inverse: #ffffff;
+  --ink-accent: #047857;
+
+  /* Couleurs fonctionnelles */
+  --primary: #047857;
+  --blue: #047857;
+  --blue-bright: #047857;
+  --blue-deep: #065f46;
+  --cyan: #0e7490;
+  --teal: #0f766e;
+  --violet: #0d9488;
+  --violet-deep: #0f766e;
+  --success: #047857;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --neutral: #52677d;
+
+  /* Dégradés */
+  --grad-brand: linear-gradient(125deg, #047857 0%, #0f766e 60%, #0e7490 100%);
+  --grad-aurora: linear-gradient(120deg, #059669 0%, #0d9488 50%, #22d3ee 100%);
+  --grad-hero: linear-gradient(150deg, #102a43 0%, #0b3b3f 55%, #065f46 100%);
+  --grad-panel: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(232, 240, 237, 0.62));
+  --grad-text: linear-gradient(100deg, #ecfdf5 0%, #6ee7b7 45%, #22d3ee 100%);
+  --grad-ink: linear-gradient(100deg, #047857 0%, #0d9488 55%, #0e7490 100%);
+
+  /* Ombres et lueurs */
+  --shadow-1: 0 1px 2px rgba(16, 42, 67, 0.05), 0 16px 36px -20px rgba(6, 78, 59, 0.35);
+  --shadow-2: 0 2px 6px rgba(16, 42, 67, 0.06), 0 34px 70px -30px rgba(6, 78, 59, 0.45);
+  --glow-blue: 0 0 0 1px rgba(5, 150, 105, 0.3), 0 12px 34px -12px rgba(5, 150, 105, 0.55);
+  --glow-cyan: 0 0 26px rgba(34, 211, 238, 0.4);
+
+  --map-filter: saturate(0.7) hue-rotate(-12deg) brightness(1.02) contrast(0.96);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --royal: #34d399;
+  --electric: #10b981;
+  --indigo: #2dd4bf;
+  --lavender: rgba(52, 211, 153, 0.1);
+  --sky: rgba(34, 211, 238, 0.1);
+  --lightblue: #0d2233;
+
+  --bg-0: #07141f;
+  --bg-1: #0b1d2c;
+  --bg-2: #102a43;
+  --bg-3: #13314a;
+  --page-gradient:
+    radial-gradient(1100px 700px at 85% -10%, rgba(34, 211, 238, 0.14), transparent 60%),
+    radial-gradient(900px 700px at -10% 30%, rgba(5, 150, 105, 0.22), transparent 60%),
+    radial-gradient(1000px 800px at 60% 120%, rgba(13, 148, 136, 0.2), transparent 60%),
+    linear-gradient(170deg, #0b1d2c 0%, #0a2230 50%, #062a26 100%);
+
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-2: rgba(255, 255, 255, 0.04);
+  --surface-input: rgba(4, 16, 24, 0.55);
+  --overlay: rgba(10, 30, 40, 0.82);
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-strong: rgba(11, 33, 45, 0.94);
+  --glass-hover: rgba(255, 255, 255, 0.09);
+  --line: rgba(167, 243, 208, 0.1);
+  --line-strong: rgba(167, 243, 208, 0.2);
+  --line-glow: rgba(52, 211, 153, 0.5);
+
+  --text: #eaf6f1;
+  --text-2: #b9d2c9;
+  --text-3: #8eaaa2;
+  --text-inverse: #062a26;
+  --ink-accent: #6ee7b7;
+
+  --primary: #34d399;
+  --blue: #34d399;
+  --blue-bright: #6ee7b7;
+  --blue-deep: #10b981;
+  --cyan: #22d3ee;
+  --teal: #2dd4bf;
+  --violet: #2dd4bf;
+  --violet-deep: #14b8a6;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #fca5a5;
+  --neutral: #94a3b8;
+
+  --grad-brand: linear-gradient(125deg, #059669 0%, #0d9488 60%, #0891b2 100%);
+  --grad-panel: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  --grad-ink: linear-gradient(100deg, #6ee7b7 0%, #2dd4bf 50%, #22d3ee 100%);
+
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 16px 36px -20px rgba(0, 0, 0, 0.7);
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 34px 70px -30px rgba(0, 0, 0, 0.8);
+  --glow-blue: 0 0 0 1px rgba(52, 211, 153, 0.35), 0 12px 34px -12px rgba(52, 211, 153, 0.5);
+
+  --map-filter: invert(1) hue-rotate(160deg) brightness(0.85) contrast(0.9) saturate(0.45);
+  color-scheme: dark;
+}
+
+/* Valeurs communes aux deux thèmes */
+:root {
+  --font-display: "Sora Variable", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  --fs-3xl: clamp(2.2rem, 1.4rem + 3vw, 3.8rem);
+  --fs-hero: clamp(3rem, 1.4rem + 6vw, 7rem);
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --r-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 160ms;
+  --t-base: 260ms;
+  --t-slow: 520ms;
+
+  --sidebar-w: 268px;
+  --sidebar-w-collapsed: 84px;
+  --topbar-h: 72px;
+  --container: 1240px;
+}
+
+/* Surfaces toujours sombres (barre latérale, scènes immersives) : jetons du thème sombre. */
+.va-on-dark {
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-2: rgba(255, 255, 255, 0.04);
+  --surface-input: rgba(4, 16, 24, 0.5);
+  --overlay: rgba(10, 30, 40, 0.82);
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-strong: rgba(11, 33, 45, 0.94);
+  --glass-hover: rgba(255, 255, 255, 0.12);
+  --line: rgba(167, 243, 208, 0.14);
+  --line-strong: rgba(167, 243, 208, 0.26);
+  --line-glow: rgba(52, 211, 153, 0.55);
+  --text: #f0faf6;
+  --text-2: #c2dad1;
+  --text-3: #93b0a8;
+  --text-inverse: #062a26;
+  --ink-accent: #6ee7b7;
+  --royal: #34d399;
+  --primary: #34d399;
+  --blue: #34d399;
+  --blue-bright: #6ee7b7;
+  --cyan: #22d3ee;
+  --teal: #2dd4bf;
+  --violet: #2dd4bf;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #fca5a5;
+  --neutral: #a7b8c4;
+  --grad-panel: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 16px 36px -20px rgba(0, 0, 0, 0.6);
+  color: var(--text);
+  color-scheme: dark;
+}
