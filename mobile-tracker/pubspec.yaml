@@ -1,0 +1,29 @@
+name: visionassist_tracker
+description: Envoie en temps réel la position GPS du porteur au backend VisionAssist.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Lecture GPS continue, haute précision
+  geolocator: ^14.0.0
+  # Service en arrière-plan (foreground service Android + notification persistante)
+  flutter_background_service: ^5.1.0
+  # Permissions : localisation "toujours", notifications, optimisation batterie
+  permission_handler: ^12.0.0
+  # Requêtes HTTP vers le backend
+  http: ^1.2.2
+  # Réglages (URL, token) + file d'attente persistante
+  shared_preferences: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

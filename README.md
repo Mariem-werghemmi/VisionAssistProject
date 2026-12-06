@@ -26,7 +26,7 @@ Lunette intelligente pour personnes malvoyantes. Elle détecte les obstacles et 
 | --- | --- |
 | [lunette-serveur/](lunette-serveur/) | Vision YOLO (ONNX), voix en français, serveur de détection, code de la Raspberry Pi, ESP32-CAM et GPS, scripts d'entraînement (`etape1…7_*.py`) |
 | [web/](web/) | Application web du proche : `backend/` (FastAPI, Alembic, JWT), `frontend/` (React + Vite), `docker-compose.yml` (PostgreSQL + Mosquitto) |
-| [mobile-tracker/](mobile-tracker/) | Application Flutter du téléphone du porteur (à venir) |
+| [mobile-tracker/](mobile-tracker/) | Application Flutter du téléphone du porteur : envoie sa position GPS toutes les 4 s au backend web (jeton du porteur) |
 | [docs/](docs/) | Guide complet (PDF) et documentation de l'application web |
 
 ## Lancer chaque partie
@@ -39,7 +39,7 @@ Lunette intelligente pour personnes malvoyantes. Elle détecte les obstacles et 
 | Base + MQTT | PC (Docker Desktop) | `web\` : `docker compose up -d` | PostgreSQL **5433**, MQTT **1883** |
 | Backend web | PC (Python 3.14) | `web\backend\` : voir [web/backend/README.md](web/backend/README.md), qui donne la procédure venv + lancement | **8002** |
 | Frontend web | PC | `web\frontend\` : `npm.cmd install` puis `npm.cmd run dev` | **5173** |
-| Tracker mobile | Téléphone du porteur | voir [mobile-tracker/README.md](mobile-tracker/README.md) | — |
+| Tracker mobile | Téléphone du porteur (Android/iOS) | `mobile-tracker\` : `flutter pub get`, puis `flutter run --release` ; dans l'app, URL `http://IP_DU_PC:8002` + jeton du porteur | envoie vers **8002** |
 
 Le détail de chaque partie se trouve dans [lunette-serveur/README.md](lunette-serveur/README.md) et dans [docs/web/tableau-de-bord-proche.md](docs/web/tableau-de-bord-proche.md).
 
