@@ -16,7 +16,7 @@ from app.core.security import decode_phone_token
 from app.models.device import Device
 from app.schemas.device import PhonePositionIn, PositionOut
 from app.services.live import hub
-from app.services.tracking import position_message, record_position
+from app.services.tracking import add_event, device_message, position_message, record_position
 
 router = APIRouter(tags=["positions"])
 bearer = HTTPBearer(auto_error=False, description="Jeton du téléphone du porteur")
@@ -58,8 +58,17 @@ def post_position(payload: PhonePositionIn, background_tasks: BackgroundTasks,
 
     position = record_position(db, device, payload.latitude, payload.longitude,
                                payload.accuracy_m, recorded_at, source="phone")
+    if payload.battery_level is not None:
+        # Batterie du téléphone du porteur : remplit la batterie affichée de la lunette.
+        # Ne touche ni au statut ni à last_seen (le téléphone n'est pas la lunette).
+        if payload.battery_level <= 20 and (device.battery_level is None or device.battery_level > 20):
+            add_event(db, device.id, "low_battery",
+                      "Batterie faible : pensez à recharger le téléphone du porteur.", "warning")
+        device.battery_level = payload.battery_level
     db.commit()
     db.refresh(position)
     # Diffusion après la réponse, dans la boucle d'événements (proches abonnés en WebSocket).
     background_tasks.add_task(hub.broadcast, device.id, position_message(device.id, position))
+    if payload.battery_level is not None:
+        background_tasks.add_task(hub.broadcast, device.id, device_message(device))
     return position

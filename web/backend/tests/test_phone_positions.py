@@ -75,6 +75,8 @@ def test_deactivated_glasses_cannot_receive_phone_positions(client, phone, datab
     {"latitude": 36, "longitude": -181},
     {"latitude": 36},
     {"latitude": 36, "longitude": 10, "extra": 1},
+    {"latitude": 36, "longitude": 10, "battery_level": 101},
+    {"latitude": 36, "longitude": 10, "battery_level": -1},
     {"latitude": 36, "longitude": 10, "timestamp": (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()},
     {"latitude": 36, "longitude": 10, "timestamp": (datetime.now(timezone.utc) - timedelta(days=2)).isoformat()},
 ])
@@ -138,3 +140,30 @@ def test_websocket_refuses_strangers(client, claimed, token, code):
         with pytest.raises(WebSocketDisconnect) as closed:
             ws.receive_json()
     assert closed.value.code == code
+
+
+def test_phone_battery_fills_the_glasses_battery(client, auth, phone, database):
+    # Sans niveau envoyé : rien ne change (anciennes versions de l'application).
+    client.post("/positions", headers=phone, json=POSITION)
+    assert database.get(Device, 1).battery_level is None
+    assert client.post("/positions", headers=phone, json={**POSITION, "battery_level": 78}).status_code == 201
+    assert client.get("/devices", headers=auth).json()[0]["battery_level"] == 78
+    # Passage sous 20 % : une seule alerte de batterie faible.
+    client.post("/positions", headers=phone, json={**POSITION, "battery_level": 15})
+    client.post("/positions", headers=phone, json={**POSITION, "battery_level": 12})
+    kinds = [e["kind"] for e in client.get("/devices/1/events", headers=auth).json()]
+    assert kinds.count("low_battery") == 1
+    # Le téléphone ne fait toujours pas croire que les lunettes sont connectées.
+    device = database.get(Device, 1)
+    assert device.last_seen is None and device.status.value == "offline"
+
+
+def test_phone_battery_is_pushed_live(client, auth, phone):
+    token = auth["Authorization"].removeprefix("Bearer ")
+    with client.websocket_connect("/ws/devices/1") as ws:
+        ws.send_json({"type": "auth", "token": token})
+        assert ws.receive_json()["type"] == "ready"
+        client.post("/positions", headers=phone, json={**POSITION, "battery_level": 64})
+        assert ws.receive_json()["type"] == "position"
+        state = ws.receive_json()
+        assert state["type"] == "device" and state["device"]["battery_level"] == 64

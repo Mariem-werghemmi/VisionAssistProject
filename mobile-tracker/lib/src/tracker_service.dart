@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:battery_plus/battery_plus.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:geolocator/geolocator.dart';
@@ -18,6 +19,9 @@ const sendInterval = Duration(seconds: 4);
 /// Nombre max de positions envoyées par cycle quand on rattrape un retard
 /// (au retour du réseau) : ~7 positions/s, sans bloquer les cycles suivants.
 const maxSendsPerTick = 30;
+
+/// Lecture de la batterie au plus toutes les 60 s (elle varie lentement).
+const batteryReadInterval = Duration(seconds: 60);
 
 /// API utilisée par l'écran (isolate principal).
 class TrackerService {
@@ -79,6 +83,10 @@ class _Tracker {
   PositionSender? _sender;
   StreamSubscription<Position>? _gpsSub;
   Timer? _timer;
+
+  final Battery _battery = Battery();
+  int? _batteryLevel;
+  DateTime? _batteryReadAt;
 
   Position? _lastFix;
   PendingPosition? _lastSent;
@@ -162,6 +170,7 @@ class _Tracker {
     final queue = _queue;
     if (_stopped || queue == null) return;
 
+    await _readBattery();
     final fix = _lastFix;
     if (fix != null) {
       // Toujours la dernière mesure connue, avec l'heure de la mesure GPS
@@ -170,6 +179,7 @@ class _Tracker {
         latitude: fix.latitude,
         longitude: fix.longitude,
         timestamp: fix.timestamp,
+        batteryLevel: _batteryLevel,
       ));
     } else if (_health == TrackerHealth.starting) {
       _health = TrackerHealth.waitingGps;
@@ -179,6 +189,19 @@ class _Tracker {
     await _flush();
     await queue.save();
     _publish();
+  }
+
+  /// Met à jour le niveau de batterie ; une erreur ne bloque jamais l'envoi des positions.
+  Future<void> _readBattery() async {
+    final readAt = _batteryReadAt;
+    if (readAt != null && DateTime.now().difference(readAt) < batteryReadInterval) return;
+    _batteryReadAt = DateTime.now();
+    try {
+      final level = await _battery.batteryLevel;
+      _batteryLevel = (level >= 0 && level <= 100) ? level : null;
+    } catch (_) {
+      // Plateforme sans batterie lisible : on garde la dernière valeur connue.
+    }
   }
 
   Future<void> _flush() async {

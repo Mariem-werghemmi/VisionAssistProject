@@ -18,6 +18,17 @@ void main() {
     });
   });
 
+  test('la batterie du téléphone est envoyée quand elle est connue', () {
+    final p = PendingPosition(
+      latitude: 36.8065,
+      longitude: 10.1815,
+      timestamp: DateTime.utc(2026, 12, 5, 14, 3, 22),
+      batteryLevel: 78,
+    );
+    expect(p.toJson()['battery_level'], 78);
+    expect(PendingPosition.fromJson(p.toJson()).batteryLevel, 78);
+  });
+
   test('la file d\'attente survit à un rechargement et reste FIFO', () async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();

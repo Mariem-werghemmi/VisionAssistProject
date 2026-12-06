@@ -9,22 +9,28 @@ class PendingPosition {
     required this.latitude,
     required this.longitude,
     required this.timestamp,
+    this.batteryLevel,
   });
 
   final double latitude;
   final double longitude;
   final DateTime timestamp;
 
+  /// Batterie du téléphone (0 à 100 %) au moment de la mesure ; absente si illisible.
+  final int? batteryLevel;
+
   Map<String, dynamic> toJson() => {
         'latitude': latitude,
         'longitude': longitude,
         'timestamp': timestamp.toUtc().toIso8601String(),
+        if (batteryLevel != null) 'battery_level': batteryLevel,
       };
 
   factory PendingPosition.fromJson(Map<String, dynamic> json) => PendingPosition(
         latitude: (json['latitude'] as num).toDouble(),
         longitude: (json['longitude'] as num).toDouble(),
         timestamp: DateTime.parse(json['timestamp'] as String),
+        batteryLevel: (json['battery_level'] as num?)?.toInt(),
       );
 }
 

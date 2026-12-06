@@ -114,6 +114,8 @@ class PhonePositionIn(BaseModel):
     accuracy_m: float | None = Field(default=None, gt=0, le=100000)
     # Heure de la mesure sur le téléphone ; à défaut, heure de réception.
     timestamp: datetime | None = None
+    # Niveau de batterie du téléphone du porteur (%), affiché comme batterie de la lunette.
+    battery_level: int | None = Field(default=None, ge=0, le=100)
 
 
 class PhoneTokenOut(BaseModel):

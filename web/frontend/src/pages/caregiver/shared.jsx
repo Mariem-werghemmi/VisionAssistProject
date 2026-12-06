@@ -20,8 +20,8 @@ const NOT_REPORTED = {
 export function batteryStatus(device) {
   if (!device) return { label: "—", tone: "neutral", detail: "Aucune lunette associée." };
   if (device.battery_level == null) return { label: "Niveau non communiqué", tone: "neutral", detail: "Aucun niveau de batterie n'a encore été reçu." };
-  if (device.battery_level <= 20) return { label: `${device.battery_level} % · faible`, tone: "warning", detail: "Dernier niveau reçu. Recharge conseillée." };
-  return { label: `${device.battery_level} %`, tone: "success", detail: "Dernier niveau transmis par les lunettes." };
+  if (device.battery_level <= 20) return { label: `${device.battery_level} % · faible`, tone: "warning", detail: "Dernier niveau reçu du téléphone du porteur. Recharge conseillée." };
+  return { label: `${device.battery_level} %`, tone: "success", detail: "Dernier niveau transmis par le téléphone du porteur." };
 }
 
 export function gpsStatus(device, position, stale, apiError, now) {
